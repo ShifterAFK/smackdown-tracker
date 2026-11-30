@@ -524,6 +524,20 @@ The three validation windows are disjoint and cover 910 matches. In fold 1, the 
 - Scope: read-only SELECT only. No Supabase writes, model refit, code changes, prediction-row changes, reserved independent test-set access or persistent analysis artifacts. The approximately 50 reserved unrecorded matches remain untouched.
 
 **Next single action:** stop category-level Phantimal effect estimation on this dataset because map/time overlap is insufficient. Continue only with a read-only audit of other already-recorded data limitations or model validity questions that do not reuse the unsupported category-by-map/time comparison. Keep the approximately 50 unrecorded matches reserved. Do not tune, freeze, recalibrate, deploy or implement production changes without separate authorization.
+
+**Current restart point — real-data relationship analyzer (2026-11-30; ACTION 0041):**
+- ACTION 0040's standalone offline analyzer was run against the user's approved-match JSON export. Export integrity: 1,425 matches, 8,550 picks, 110 heroes and five themes; 1,421 approved complete-order six-distinct-hero matches included; four unknown-order matches excluded.
+- The ridge-logistic association model converged with 1,201 features in 3,170 iterations (maximum gradient residual 1.965e-06). In-sample log loss was 0.450455; this is a fit diagnostic, not validation or evidence of predictive generalization.
+- Map summaries by `theme_id`: Fierce Duel 55.8% Blue wins (n=414), Siegebreaker 60.53% (n=190), Tactical Grounds 51.81% (n=496), Top Defender 52.91% (n=206), Tranquil Grounds 60.87% (n=115). Treat as observational map associations; map rotation/time and draft composition can confound. Do not infer maps from `played_at`.
+- 110 hero profiles were produced (89 heroes with at least 30 appearances). Raw win rates and adjusted coefficients are exploratory associations, not a hero strength ranking.
+- Ally analysis: 3,563 unique pairs, maximum support 13 matches; 73 pairs have support at least 8, all below 20 and therefore weak. Pair effects are symmetric and do not identify which ally benefits more.
+- Opponent analysis: 4,209 unique directed matchups, maximum support 16; 256 have support at least 8, all below 20 and therefore weak. These are not validated counters.
+- The report also contains 359 hero-map and 398 hero-slot effects. Neither establishes causality.
+- No ability-mechanic data was merged. Match records cannot reveal positioning, actual skill activation, target selection or battle sequence. No causal synergy/counter claim or predictive validation is supported.
+- The reserved approximately 50-match independent test set was not accessed, entered or used. No Supabase write, production code, existing indicator, Tier List, TOP Picks or `main` change occurred. The JSON report remains a local artifact at `/mnt/data/showdown-match-analysis-report.json`, not a repository commit.
+- **Next single action:** continue from the user's requested interpretation of these empirical associations, keeping kit-derived hypotheses separate from match-outcome evidence; do not tune, deploy or use the reserved test set without separate approval.
+
+
 ## 11. Initial audit log
 
 ### ACTION 0001 — Audit history and current repository state
@@ -1477,3 +1491,27 @@ The three validation windows are disjoint and cover 910 matches. In fold 1, the 
 - Interpretation limits encoded in the report: associations are descriptive, not causal; ally-pair effects are symmetric and cannot identify which ally benefits more; opponent associations do not prove a mechanical counter; no positioning, target selection, skill activation or battle sequence can be inferred; map associations may be confounded with event period; in-sample fit is not predictive validation.
 - Scope protection: only `scripts/analyze-showdown-matches.py` was added in the code commit. No existing JS indicator, HTML load order, CSS, Supabase schema/data, prediction rows, Tier List, TOP Picks, V4/hero JSON, reserved approximately 50-match independent test set or `main` branch was modified. The reserved matches were not accessed, entered or used.
 - Next single action: obtain the approved-match JSON export using the script's read-only SQL and run the analyzer against that real export; report empirical outputs separately from synthetic tests. Do not tune, deploy or alter production indicators without separate approval.
+
+
+## 47. Real-data Showdown match relationship analysis — 2026-11-30
+
+### ACTION 0041 — Run offline match relationship analyzer on approved recorded matches
+- Started: 2026-11-30
+- Task / phase: 3v3 Showdown empirical analysis / execute the approved standalone analyzer against the already-recorded approved-match export and preserve its empirical findings and limits.
+- Status: COMPLETED — real-data export validated, analyzer executed successfully, report generated locally; this Handoff update is separately approved and pending commit.
+- Exact target: repository `ShifterAFK/smackdown-tracker`, branch `development`, Handoff `docs/AI_SESSION_HANDOFF.md`; local input `/mnt/data/showdown-matches-export.json`; local output `/mnt/data/showdown-match-analysis-report.json`; analyzer `scripts/analyze-showdown-matches.py`.
+- Inputs / prior state: development HEAD `1e0b4eb8ca3bedccf0f91d95db951cc98dce5855`; Handoff blob `29b0a296b6ebcd6412a6fb583a5dd7691fad89e9`. Export was extracted from the user's pasted psql result and parsed as JSON. It contained 1,425 matches, 8,550 picks, 110 heroes and five themes; all 1,425 match IDs were unique and all matches had six pick rows.
+- Operation: ran the standalone read-only analyzer against the JSON export. The filter included approved, complete-order matches with six distinct heroes and valid winner/theme; four approved matches with unknown draft order were excluded. No Supabase query or write was performed during this run.
+- Result:
+  - 1,421 matches analyzed; 4 unknown-order matches excluded. Map counts: Tranquil Grounds 115, Top Defender 206, Siegebreaker 190, Fierce Duel 414, Tactical Grounds 496.
+  - Adjusted ridge-logistic model converged: 1,201 features, 3,170 iterations, maximum gradient residual `1.965e-06`; in-sample log loss `0.450455`. This is an in-sample fit diagnostic, not an out-of-sample metric or validation result.
+  - Blue win rates by `theme_id`: Fierce Duel 55.8% (231/414; Wilson 95% CI 50.98–60.51%); Siegebreaker 60.53% (115/190; 53.43–67.20%); Tactical Grounds 51.81% (257/496; 47.42–56.18%); Top Defender 52.91% (109/206; 46.11–59.61%); Tranquil Grounds 60.87% (70/115; 51.74–69.30%). Map associations are observational and may be confounded by map rotation/time and draft composition. Use `theme_id`; do not infer map from `played_at`.
+  - 110 hero profiles; appearances ranged from 9 to 174 (median 73); 89 heroes had at least 30 appearances. Raw win rates and adjusted hero coefficients are not a definitive strength ranking and remain confounded observational estimates.
+  - 3,563 unique ally pairs; maximum support 13; 73 pairs had support at least 8, and all pair supports were below 20. All are weak signals. Ally coefficients are symmetric and cannot identify asymmetric benefit.
+  - 4,209 unique directed opponent matchups; maximum support 16; 256 had support at least 8, and all supports were below 20. All are weak exploratory associations, not validated counters.
+  - 359 hero-by-map effects and 398 hero-by-global-slot effects were produced; these are exploratory associations, not causal estimates.
+  - The local report JSON is `/mnt/data/showdown-match-analysis-report.json` (3,430,141 bytes). It was not added to the repository.
+- Evidence: export parsed successfully; analyzer process returned code 0; report JSON reloaded successfully; optimizer reported convergence and the above diagnostics. The executed local script copy differed from the committed copy only in a docstring description of the optimizer; executable logic lines matched, so do not claim byte-for-byte source identity.
+- Decision / interpretation: the recorded matches yield descriptive individual, ally, opponent, map and slot associations, but repeated-pair support is too low for reliable pair conclusions. Co-occurrence and outcome associations do not establish causal synergy/counter or explain ability mechanics. No ability data was merged; no positioning, target selection, actual skill activation or battle sequence can be inferred. No out-of-sample predictive validation was performed; in-sample loss is not evidence of generalization. This is not a next-pick recommender, hero ranking or production draft filter.
+- Scope protection: the approximately 50 reserved independent test matches were not accessed, entered or used. No Supabase write, application code, existing indicator, Tier List, TOP Picks, schema, V4/hero JSON or `main` change occurred. The analysis report remains a local artifact only.
+- Next single action: interpret the match-level associations only as exploratory evidence and, if a later approved task requires it, compare them separately with the documented ability-mechanic layer without claiming that the abilities activated during these matches. Keep the reserved independent test set untouched.
