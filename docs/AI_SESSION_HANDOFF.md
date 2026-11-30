@@ -1455,3 +1455,25 @@ The three validation windows are disjoint and cover 910 matches. In fold 1, the 
 - Decision / interpretation: map and calendar period are nearly separated in the chronological validation design. The single same-day overlap has only 37 Tactical Grounds matches and multiple side/category cells with 2–7 observations. This is insufficient support for stable map-adjusted category effects; additional category-level modeling would risk conflating map and temporal drift or fitting sparse cells. Stop category-level Phantimal effect estimation on this dataset. Prior M3+Phantimal fixed-split comparisons remain inconclusive and must not be reinterpreted as causal or independently map-adjusted effects.
 - Scope protection: read-only SELECTs only. No Supabase writes/schema changes, model fitting/refitting, application code, prediction rows, persistent analysis artifacts, V4/hero JSON, existing indicators, Tier List, TOP Picks or `main` changes. The approximately 50 reserved unrecorded matches were not accessed, entered or used.
 - Next single action: stop category-level Phantimal effect estimation on this dataset; continue only with read-only audit of other recorded-data limitations or model-validity questions that do not rely on unsupported category-by-map/time comparisons. Preserve the reserved independent test set.
+
+
+## 46. Read-only Showdown match relationship analyzer — 2026-11-30
+
+### ACTION 0040 — Add standalone offline match relationship analyzer
+- Started: 2026-11-30
+- Task / phase: 3v3 Showdown empirical analysis / add a repeatable, read-only offline analyzer for hero-level, ally-pair, opponent-matchup, map and global draft-slot associations in already-recorded matches.
+- Status: CODE ADDED — standalone script committed to `development`; syntax and synthetic-fixture tests passed. Real database export has not yet been processed by this script.
+- Exact target: repository `ShifterAFK/smackdown-tracker`, branch `development`, file `scripts/analyze-showdown-matches.py`; Supabase project `rwnbxhrkjjlfuljhwdpt` is an optional read-only data source through its SQL export query.
+- Inputs / prior state: before the code commit, development HEAD was `58d8fe51fe60b89ab3f3d5f1ed1f141168fbe2b6`, main HEAD was `35fc677aa099265aaa89083d97a40254a1f4587d`, and Handoff blob was `9e9b9c627223160622ab20123e1c2cbc6e5e2be4`. User approved the one-file script addition. Code commit: `02602308ba1d86abc01316b6073f0fec3ecd7322`.
+- Operation: added a separate Python standard-library script. It accepts a JSON export containing matches, picks, heroes and themes; filters for approved, known-order, complete six-hero matches; produces descriptive hero and side win rates, ally-pair associations, opponent matchup associations, map summaries, hero-by-map associations and hero-by-global-slot effects; and fits a ridge-logistic association model. It prints a read-only SQL query with `--print-export-sql`. It does not connect to Supabase, write to the database, modify application indicators or create a production predictor.
+- Result / verification:
+  - Python syntax compilation passed.
+  - Synthetic fixture with 60 matches completed and produced hero, ally, opponent, map and slot outputs; the optimizer converged.
+  - Synthetic invalid/incomplete-order cases were excluded by validation.
+  - Larger synthetic fixture with 1,421 matches, 40 heroes and five maps produced 1,926 model features; optimizer converged in 3,090 iterations with gradient residual approximately `1.973e-06` (runtime approximately 22.56 seconds).
+  - `--print-export-sql` returned the expected read-only export query.
+  - A read-only database check confirmed 1,425 approved matches; winner values `BLUE` (784) and `RED` (641); pick sides `BLUE`/ `RED` (4,275 each); and pick_order values 1, 2 and 3 (2,850 each). Earlier read-only validation established 1,421 approved complete-order six-hero matches and five map themes.
+  - The script has not yet been run against the real JSON export. Synthetic results are not empirical findings about the recorded matches.
+- Interpretation limits encoded in the report: associations are descriptive, not causal; ally-pair effects are symmetric and cannot identify which ally benefits more; opponent associations do not prove a mechanical counter; no positioning, target selection, skill activation or battle sequence can be inferred; map associations may be confounded with event period; in-sample fit is not predictive validation.
+- Scope protection: only `scripts/analyze-showdown-matches.py` was added in the code commit. No existing JS indicator, HTML load order, CSS, Supabase schema/data, prediction rows, Tier List, TOP Picks, V4/hero JSON, reserved approximately 50-match independent test set or `main` branch was modified. The reserved matches were not accessed, entered or used.
+- Next single action: obtain the approved-match JSON export using the script's read-only SQL and run the analyzer against that real export; report empirical outputs separately from synthetic tests. Do not tune, deploy or alter production indicators without separate approval.
